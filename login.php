@@ -5,7 +5,7 @@ session_destroy();
 }
 include_once 'dbConnection.php';
 $ref=@$_GET['q'];
-$email = $_POST['email'];
+$email = mysqli_real_escape_string($con, $_POST['email']);
 $password = $_POST['password'];
 
 $password=md5($password); 
